@@ -4,7 +4,6 @@ set -euo pipefail
 test_dir=$(mktemp -d)
 trap 'rm -rf "$test_dir"' EXIT
 cd "$(dirname "$0")"
-# shellcheck source=../../runway-cache/src/usr/local/lib/one-click/runway-enrol.sh
 . ../../runway-cache/src/usr/local/lib/one-click/runway-enrol.sh
 export PATH="$test_dir:$PATH" attempts_file="$test_dir/attempts" scenario
 cat > "$test_dir/runway-controller" <<'STUB'
@@ -31,7 +30,6 @@ exit 1
 STUB
 chmod +x "$test_dir/runway-controller"
 
-# Use Bash's elapsed-time variable to advance the clock without delaying tests.
 sleep() {
     echo "$1" >> "$test_dir/delays"
     SECONDS=$((SECONDS + $1))

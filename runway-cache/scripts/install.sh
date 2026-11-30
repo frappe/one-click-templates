@@ -2,9 +2,7 @@
 set -euo pipefail
 umask 022
 
-# Cargo copies the public build inputs before running this script.
 if [[ -f /etc/one-click/runway-release.env ]]; then
-    # shellcheck disable=SC1091
     . /etc/one-click/runway-release.env
 fi
 : "${RUNWAY_RELEASE_URL:?Set the pinned cache release URL}"

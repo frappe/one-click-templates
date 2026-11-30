@@ -1,5 +1,3 @@
-# Sourced by 001_onboot. Each invocation reuses the controller's pending
-# credential so it can recover an exchange whose response was lost.
 enrol_runway_cache() {
     local deadline=$((SECONDS + 180)) delay=2 remaining limit status error
     while (( SECONDS < deadline )); do

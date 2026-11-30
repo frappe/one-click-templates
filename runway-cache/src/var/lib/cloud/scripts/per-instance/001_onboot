@@ -1,10 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 umask 077
-# shellcheck disable=SC1091
 . /usr/local/lib/one-click/lib.sh
 [[ -e $ONE_CLICK_READY ]] && exit 0
-# shellcheck disable=SC1090
 . "$ONE_CLICK_INPUTS"
 : "${RUNWAY_URL:?Runway site origin required}"
 : "${RUNWAY_REGION:?Runway Region required}"
@@ -15,7 +13,6 @@ install -d -m 0700 /etc/runway
 printf '%s\n' "$RUNWAY_ENROLMENT_TOKEN" > /etc/runway/enrolment-token
 unset RUNWAY_ENROLMENT_TOKEN
 
-# Atlas may configure the VM's mesh address just before cloud-final.
 mesh_address() {
     ip -6 -o addr show scope global | awk '$4 ~ /^fdaa:/ && $0 !~ / tentative / { sub(/\/.*/, "", $4); print $4 }'
 }
@@ -64,7 +61,6 @@ staged.replace(base / "cache-service.json")
 PY
 
 runway-controller --action cache-service-init --config /etc/runway/cache-service.json
-# shellcheck disable=SC1091
 . /usr/local/lib/one-click/runway-enrol.sh
 enrol_runway_cache /etc/runway/cache-service.json
 rm -f /etc/runway/enrolment-token
