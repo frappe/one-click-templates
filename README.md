@@ -11,6 +11,7 @@ An app is for a service whose setup changes little from one user to the next, su
 | [Redis](redis/) | 6379 | [Redis](_docs/redis.md) |
 | [MariaDB](mariadb/) | 3306 | [MariaDB](_docs/mariadb.md) |
 | [Prometheus and Grafana](prometheus-and-grafana/) | 80, 3000 | [Prometheus and Grafana](_docs/prometheus-and-grafana.md) |
+| [GitHub Actions Runner](github-runner/) | None | [GitHub Actions Runner](_docs/github-runner.md) |
 
 ## User guides
 

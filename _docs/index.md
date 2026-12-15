@@ -14,6 +14,7 @@ An app is a server that starts with one service installed and set up, such as Re
 | **Redis** | An in-memory key-value store | `6379` | [Redis](/apps/redis) |
 | **MariaDB** | A MySQL-compatible database server | `3306` | [MariaDB](/apps/mariadb) |
 | **Prometheus and Grafana** | Metrics collection and dashboards, at a web address | `80`, `3000` | [Prometheus and Grafana](/apps/prometheus-and-grafana) |
+| **GitHub Actions Runner** | A self-hosted runner with Docker for your repository or organization | None | [GitHub Actions Runner](/apps/github-runner) |
 
 Each region has its own app images. The **New server** page shows the apps of the region that you select.
 
