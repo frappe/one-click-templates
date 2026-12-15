@@ -12,7 +12,7 @@ This guide shows how to create a self-hosted GitHub Actions runner. The server r
 - You need the **Owner**, **Admin**, or **Developer** role.
 - You need admin access to the GitHub repository or organization.
 - The smallest plan for the runner has 1 vCPU, 2 GiB of memory, and 20 GiB of disk.
-- GitHub has only IPv4 addresses. The server needs a public IPv4 address or [IPv4 internet access](/servers/networking#ipv4-internet-access) to connect to GitHub.
+- GitHub has only IPv4 addresses. The runner connects to GitHub through [IPv4 internet access](/servers/networking#ipv4-internet-access), which is on for every new server. The runner needs no public address. Do not turn off IPv4 internet access.
 
 ::: warning
 Every job has root on the server. The `runner` user has passwordless `sudo` and Docker, as on GitHub-hosted runners. Do not connect the runner to a public repository: a pull request from a fork can then run code on the server.
@@ -39,9 +39,7 @@ The token expires one hour after GitHub makes it. Create the server in this time
    | **Runner name** | The name of the runner on GitHub. Leave it blank to use the hostname of the server. The name must be unused. |
    | **Extra labels** | Labels to add, separated by commas. GitHub always adds `self-hosted`, `Linux`, and the architecture, such as `X64`. |
 
-4. Select a region and a plan.
-5. Turn on **Public IPv4 address**. Or, if you do not want a public address, turn on **IPv4 internet access** on the **Networking** tab immediately after you create the server. First boot stops if it cannot connect to GitHub in a few minutes.
-6. Click **Create server**.
+4. Select a region and a plan. Click **Create server**.
 
 ## 3. Make sure that the runner is online
 
