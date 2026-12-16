@@ -8,16 +8,16 @@ An app is for a service whose setup changes little from one user to the next, su
 
 | App | Port | Guide |
 | --- | --- | --- |
-| [Redis](redis/) | 6379 | [Redis](_docs/redis.md) |
-| [MariaDB](mariadb/) | 3306 | [MariaDB](_docs/mariadb.md) |
-| [Prometheus and Grafana](prometheus-and-grafana/) | 80, 3000 | [Prometheus and Grafana](_docs/prometheus-and-grafana.md) |
-| [GitHub Actions Runner](github-runner/) | None | [GitHub Actions Runner](_docs/github-runner.md) |
+| [Redis](redis/) | 6379 | [Redis](https://docs.frappe.io/cloud/new/apps/redis) |
+| [MariaDB](mariadb/) | 3306 | [MariaDB](https://docs.frappe.io/cloud/new/apps/mariadb) |
+| [Prometheus and Grafana](prometheus-and-grafana/) | 80, 3000 | [Prometheus and Grafana](https://docs.frappe.io/cloud/new/apps/prometheus-and-grafana) |
+| [GitHub Actions Runner](github-runner/) | None | [GitHub Actions Runner](https://docs.frappe.io/cloud/new/apps/github-runner) |
 
 ## User guides
 
-`_docs/` holds the user guide of each app, and `_docs/index.md` covers what every app shares: first boot, `/etc/one-click/app.env`, and network access. The Frappe Cloud documentation site builds these pages under `/apps/`, at `https://frappe.github.io/central/apps/<name>`. Each app's `documentation` field in `config/template.yaml` holds this URL. Central links to it when a user selects the app, and as **Getting started** on the page of the app server.
+The user guides are in the Frappe Cloud docs, in [`docs/content/apps/`](https://github.com/frappe/central/tree/develop/docs/content/apps) of frappe/central. `overview.md` covers what every app shares: first boot, `/etc/one-click/app.env`, and network access. A guide is published at `https://docs.frappe.io/cloud/new/apps/<name>`. Each app's `documentation` field in `config/template.yaml` holds this URL. Central links to it when a user selects the app, and as **Getting started** on the page of the app server.
 
-Write a guide in the format of the documentation site: VitePress Markdown with a `title` and `description` front matter, in ASD-STE100 Simplified Technical English. Link to another page by its site path, such as `/servers/networking`. See the [writing guide](https://github.com/frappe/central/blob/develop/docs/README.md#writing).
+To add or change a guide, open a pull request on frappe/central. See the [writing guide](https://github.com/frappe/central/blob/develop/docs/README.md#writing).
 
 ## How an app becomes a running VM
 
@@ -38,7 +38,6 @@ common/                         Shared by every app
   config/template.yaml          build.files copied before an app's own files
   src/
   scripts/900-cleanup.sh        Runs after every app's scripts; makes the disk safe to snapshot
-_docs/                          User guides, built into the Frappe Cloud documentation site
 _template/                      Copy this to start a new app
 <name>/
   config/template.yaml          Manifest (below)
@@ -56,7 +55,7 @@ name: mariadb                   # Folder name; lowercase letters, digits and hyp
 title: MariaDB
 description: One line shown in Central.
 logo: config/logo.svg           # Optional SVG inside the app folder, at most 32 KiB; Central shows a generic logo without it
-documentation: https://frappe.github.io/central/apps/mariadb   # The app's guide, built from _docs/<name>.md
+documentation: https://docs.frappe.io/cloud/new/apps/mariadb   # The app's guide in the Frappe Cloud docs
 maintainers:
   - github: frappe
 base_image:                     # Atlas system image tags Cargo boots the build on
